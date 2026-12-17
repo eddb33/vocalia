@@ -429,8 +429,34 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(122,46,58,.5); 
 .cover-acordada { top: 650px; }
 .items.hitos.h6 .t { font-size: 33px; } .items.hitos.h4 .t { font-size: 38px; } .items.hitos.h4 li { padding: 20px 0; } .items.hitos .t { font-size: 36px; }
 .items.hitos.h6 .t { font-size: 35px; }
-<!-index.html->
-<!-index.html->
+
+/* === HITOS VIOLENCIA: 5 tarjetas visuales === */
+.vgrid { position: absolute; left: var(--pad); right: 220px; top: 340px; bottom: 90px; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 28px; }
+.vcard { border-top: 8px solid var(--c-vio); background: var(--paper); padding: 30px 26px; display: flex; flex-direction: column; gap: 18px; }
+.vcard .n { font-family: var(--font-display); font-size: 96px; line-height: .85; color: var(--c-vio); }
+.vcard .t { font-family: var(--font-display); font-size: 42px; line-height: 1.05; letter-spacing: -.01em; }
+.vcard .g { font-size: 27px; line-height: 1.38; color: var(--ink-soft); }
+.vcard .tag { margin-top: auto; }
+.tl { display: flex; flex-direction: column; gap: 0; margin-top: 6px; border-left: 3px solid var(--c-vio); }
+.tl div { position: relative; padding: 0 0 26px 26px; font-size: 27px; line-height: 1.35; color: var(--ink-soft); }
+.tl div::before { content: ''; position: absolute; left: -11px; top: 6px; width: 19px; height: 19px; border-radius: 50%; background: var(--c-vio); }
+.tl b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 40px; color: var(--ink); line-height: 1.1; }
+.vcard .tag { white-space: nowrap; font-size: 18px; letter-spacing: .1em; }
+
+/* === PUNTO 12 VISUAL: cifras + gráfico === */
+.d12 { position: absolute; left: var(--pad); right: 220px; top: 330px; bottom: 90px; display: grid; grid-template-columns: 520px 1fr; gap: 80px; }
+.d12-stats { display: flex; flex-direction: column; gap: 44px; }
+.d12-s { border-top: 6px solid var(--c); padding-top: 22px; display: flex; flex-direction: column; gap: 8px; }
+.d12-s .v { font-family: var(--font-display); font-size: 170px; line-height: .85; letter-spacing: -.04em; color: var(--c); }
+.d12-s .l { font-family: var(--font-display); font-size: 42px; line-height: 1.08; }
+.d12-s .g { font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+.d12-chart { align-self: start; }
+.d12 .seg { height: 170px; }
+.d12 .b-row { grid-template-columns: 300px 1fr 200px; gap: 22px; }
+.d12 .b-lab { font-size: 36px; }
+.d12 .b-track, .d12 .b-fill { height: 60px; }
+.d12 .seg .l { white-space: nowrap; font-size: 20px; } .d12 { top: 310px; }
+
 </style>
 </head>
 <body>
@@ -510,13 +536,17 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(122,46,58,.5); 
 
 <section class="slide " data-title="Dotación">
   <div class="pnum">11 / 17</div><div class="strip"><i></i><i></i><i></i><i></i></div>
-  <div class="m12">
-   <ol class="items solo m12-txt"><li class="reveal d2"><span class="n">12.</span><p class="t"><b>Dotación y movimientos del personal:</b> Desde la creación de la Oficina se registraron 29 movimientos internos entre sus cuatro áreas, con el fin de organizar y ordenar a los profesionales de acuerdo a sus respectivas funciones y oficinas en las que la desarrollan, dentro del ámbito de OATE. Al cierre del período, la OATE cuenta con 297 personas activas, de las cuales 188 son profesionales del área psicosocial (63 %): 104 psicólogos/as (35 %), 67 Trabajadores Sociales (23 %) y 16 psiquiatras (6 %). Los 109 agentes restantes (37 %) tienen otros perfiles.</p></li></ol>
-   <div class="m12-chart">
-    <div class="seg reveal d3" style="height:96px;margin-bottom:22px"><div style="width:100%;background:var(--ink);color:var(--bone);flex-direction:row;align-items:center;justify-content:flex-start" data-tip="297 personas activas"><span class="v">297</span><span class="l" style="margin-left:24px">Personas activas</span></div></div>
-    <div class="seg reveal d4"><div class="seg-a" style="width:63%" data-tip="Área psicosocial: 188 (63 %)"><span class="v">188</span><span class="l">Psicosocial · 63 %</span></div><div class="seg-b" style="width:37%" data-tip="Otros perfiles: 109 (37 %)"><span class="v">109</span><span class="l">Otros · 37 %</span></div></div>
-    <div class="bars" style="margin-top:36px"><div class="b-row reveal d4" data-tip="Psicólogos/as: 104 (35 %)"><div class="b-lab">Psicólogos/as</div><div class="b-track"><div class="b-fill" style="width:100.0%;transition-delay:0.50s"></div></div><div class="b-val"><span class="v">104</span><span class="p">35 %</span></div></div><div class="b-row reveal d5" data-tip="Trabajadores Sociales: 67 (23 %)"><div class="b-lab">Trabajadores Sociales</div><div class="b-track"><div class="b-fill" style="width:64.4%;transition-delay:0.65s"></div></div><div class="b-val"><span class="v">67</span><span class="p">23 %</span></div></div><div class="b-row reveal d6" data-tip="Psiquiatras: 16 (6 %)"><div class="b-lab">Psiquiatras</div><div class="b-track"><div class="b-fill" style="width:15.4%;transition-delay:0.80s"></div></div><div class="b-val"><span class="v">16</span><span class="p">6 %</span></div></div></div>
-    <div class="c-head reveal d8" style="margin-top:36px">29 movimientos internos entre sus cuatro áreas</div>
+  <h2 class="h2 reveal d1" style="font-size:80px"><span style="color:var(--c-vio)">12.</span> Dotación y movimientos del personal</h2>
+  <div class="d12">
+   <div class="d12-stats">
+    <div class="d12-s reveal d2" style="--c:#2F5D62"><span class="v">29</span><span class="l">movimientos internos entre las cuatro áreas</span><span class="g">Para organizar a los profesionales según su función y oficina, dentro de OATE.</span></div>
+    <div class="d12-s reveal d3" style="--c:#14212B"><span class="v">297</span><span class="l">personas activas al cierre del período</span></div>
+   </div>
+   <div class="d12-chart">
+    <div class="c-head reveal d3">Composición de la dotación</div>
+    <div class="seg reveal d4"><div class="seg-a" style="width:63%" data-tip="Área psicosocial: 188 (63 %)"><span class="v">188</span><span class="l">Área psicosocial · 63 %</span></div><div class="seg-b" style="width:37%" data-tip="Otros perfiles: 109 (37 %)"><span class="v">109</span><span class="l">Otros perfiles · 37 %</span></div></div>
+    <div class="c-head reveal d5" style="margin-top:48px">Profesionales del área psicosocial</div>
+    <div class="bars"><div class="b-row reveal d4" data-tip="Psicólogos/as: 104 (35 %)"><div class="b-lab">Psicólogos/as</div><div class="b-track"><div class="b-fill" style="width:100.0%;transition-delay:0.50s"></div></div><div class="b-val"><span class="v">104</span><span class="p">35 %</span></div></div><div class="b-row reveal d5" data-tip="Trabajadores Sociales: 67 (23 %)"><div class="b-lab">Trabajadores Sociales</div><div class="b-track"><div class="b-fill" style="width:64.4%;transition-delay:0.65s"></div></div><div class="b-val"><span class="v">67</span><span class="p">23 %</span></div></div><div class="b-row reveal d6" data-tip="Psiquiatras: 16 (6 %)"><div class="b-lab">Psiquiatras</div><div class="b-track"><div class="b-fill" style="width:15.4%;transition-delay:0.80s"></div></div><div class="b-val"><span class="v">16</span><span class="p">6 %</span></div></div></div>
    </div>
   </div><div class="tip"></div>
 </section>
